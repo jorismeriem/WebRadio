@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>72.8 - Accès radio</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #player-container {
+      display: none;
+      margin-top: 30px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 18px;
+      margin: 5px;
+    }
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>72.8</h1>
+
+  <input type="text" id="code" maxlength="4" placeholder="0000">
+  <button id="syncBtn" onclick="checkCode()">SYNCHRONISER</button>
+
+  <div id="player-container">
+    <audio id="audioPlayer" controls autoplay>
+      <source src="728.mp3" type="audio/mpeg">
+      Votre navigateur ne supporte pas la lecture audio.
+    </audio>
+  </div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById("code").value;
+      const correctCode = "4577";
+
+      if (input === correctCode) {
+        // cacher le champ + bouton
+        document.getElementById("code").style.display = "none";
+        document.getElementById("syncBtn").style.display = "none";
+
+        // afficher le lecteur
+        document.getElementById("player-container").style.display = "block";
+
+        // lancer la musique
+        document.getElementById("audioPlayer").play();
+      } else {
+        alert("Code incorrect.");
+      }
+    }
+
+    // validation avec Entrée
+    document.getElementById("code").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") checkCode();
+    });
+  </script>
+
+</body>
+</html>
